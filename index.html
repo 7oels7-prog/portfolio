@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@300;400&family=Gochi+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612160830">
+<link rel="stylesheet" href="style.css?v=202612160905">
 
 <script>
 /* record-flip direction: to About turns one way, back to Work the other */
@@ -63,7 +63,8 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;
   <h2>Selected work</h2>
   <p class="sw-sub">Press play on anything. Every track leads with its result.</p>
 
-  <article class="sw-rel">
+  <div class="sw-rot sw-rot-d" aria-roledescription="carousel" aria-label="New releases">
+  <article class="sw-rel sw-slide on" aria-roledescription="slide" aria-label="1 of 2: Spagbol">
     <div class="sw-art" role="img" aria-label="Spagbol cover art: the Spagbol logo on a peach to lilac gradient"><svg viewBox="0 0 200 200" aria-hidden="true"><g><circle cx="58" cy="58" r="36" fill="#14110F"/><path d="M 106 44 L 178 44 A 36 36 0 0 1 106 44 Z" fill="#14110F"/><path d="M 22 178 L 22 106 A 72 72 0 0 1 94 178 Z" fill="#14110F"/><rect x="112" y="112" width="60" height="60" rx="6" fill="#B07A3C" transform="rotate(18 142 142)"/></g></svg><span>Spagbol</span></div>
     <div class="sw-relbody">
       <div class="sw-by"><span class="sw-jr">JR</span><span><b>Joel Robinson</b>, new release</span></div>
@@ -76,7 +77,23 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;
     </div>
     <div class="sw-phones" aria-hidden="true"><div class="sw-ph p1"><img src="img/spag-plan.webp" alt="" loading="lazy" width="390" height="844" class="on"><img src="img/spag-recipes.webp" alt="" loading="lazy" width="390" height="844"><img src="img/spag-list.webp" alt="" loading="lazy" width="390" height="844"><img src="img/spag-spend.webp" alt="" loading="lazy" width="390" height="844"></div><div class="sw-ph p2"><img src="img/spag-cook-step1.webp" alt="" loading="lazy" width="390" height="844" class="on"><img src="img/spag-cook-step3.webp" alt="" loading="lazy" width="390" height="844"><img src="img/spag-cook-ready.webp" alt="" loading="lazy" width="390" height="844"></div></div>
   </article>
-  <article class="nr">
+  <article class="sw-rel sw-slide crema" aria-roledescription="slide" aria-label="2 of 2: Crema DSP">
+    <div class="sw-art cr-art" role="img" aria-label="Crema DSP cover art: the dsp line mark in an indigo to purple gradient on milk"><img src="img/crema-dsp-mark-gradient.svg" alt="" width="132" height="132"><span>crema dsp</span></div>
+    <div class="sw-relbody">
+      <div class="sw-by"><span class="sw-jr">JR</span><span><b>Joel Robinson</b>, new release</span></div>
+      <h3>Crema DSP, beta soon</h3>
+      <p>An audio brand I named, designed and built solo: <mark>a custom typeface, a logo and three product icons</mark>, plus Crema 9 Bar, a mixing analyser plugin for Mac and Windows.</p>
+      <div class="sw-acts">
+        <a class="sw-btn" href="#t-crema" data-open="t-crema"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Play the case study</a>
+        <a class="sw-btn ghost" href="#t-ninebar" data-open="t-ninebar">See the plugin</a>
+      </div>
+    </div>
+    <div class="cr-plug" aria-hidden="true"><img src="img/crema-9bar-light-1100.webp" alt="" loading="lazy" width="1100" height="680"><img src="img/crema-9bar-dark-1100.webp" alt="" loading="lazy" width="1100" height="680"></div>
+  </article>
+    <div class="sw-dots" role="group" aria-label="Choose a release"><button type="button" aria-label="Show Spagbol" aria-pressed="true"></button><button type="button" aria-label="Show Crema DSP" aria-pressed="false"></button></div>
+  </div>
+  <div class="sw-rot sw-rot-m" aria-roledescription="carousel" aria-label="New releases">
+  <article class="nr sw-slide on" aria-roledescription="slide" aria-label="1 of 2: Spagbol">
     <a class="nr-hit" href="#t-spagbol" data-open="t-spagbol" aria-label="Open the Spagbol case study"></a>
     <div class="nr-top">
       <div class="nr-art"><svg viewBox="0 0 200 200" aria-hidden="true"><g><circle cx="58" cy="58" r="36" fill="#14110F"/><path d="M 106 44 L 178 44 A 36 36 0 0 1 106 44 Z" fill="#14110F"/><path d="M 22 178 L 22 106 A 72 72 0 0 1 94 178 Z" fill="#14110F"/><rect x="112" y="112" width="60" height="60" rx="6" fill="#B07A3C" transform="rotate(18 142 142)"/></g></svg></div>
@@ -93,6 +110,25 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;
       <a class="nr-play" href="#t-spagbol" data-open="t-spagbol" aria-label="Play the Spagbol case study"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></a>
     </div>
   </article>
+  <article class="nr sw-slide crema" aria-roledescription="slide" aria-label="2 of 2: Crema DSP">
+    <a class="nr-hit" href="#t-crema" data-open="t-crema" aria-label="Open the Crema DSP branding case study"></a>
+    <div class="nr-top">
+      <div class="nr-art"><img src="img/crema-dsp-mark-gradient.svg" alt="" width="132" height="132"></div>
+      <div class="nr-meta">
+        <span class="nr-by"><span class="sw-jr">JR</span>New release · Joel Robinson</span>
+        <h3>Crema DSP</h3>
+        <span class="nr-type">Brand · Type · Plugin</span>
+      </div>
+    </div>
+    <p class="nr-desc">An audio brand and mixing plugin I named, designed and built solo.</p>
+    <div class="nr-chips"><span><b>1</b> custom typeface</span><span><b>0 ms</b> added latency</span></div>
+    <div class="nr-acts">
+      <a class="nr-try" href="#t-ninebar" data-open="t-ninebar">See the plugin</a>
+      <a class="nr-play" href="#t-crema" data-open="t-crema" aria-label="Play the Crema DSP case study"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></a>
+    </div>
+  </article>
+    <div class="sw-dots" role="group" aria-label="Choose a release"><button type="button" aria-label="Show Spagbol" aria-pressed="true"></button><button type="button" aria-label="Show Crema DSP" aria-pressed="false"></button></div>
+  </div>
 
   <div class="sw-chips" role="group" aria-label="Filter projects by skill">
     <button type="button" aria-pressed="true" data-f="All">All</button><button type="button" aria-pressed="false" data-f="Marketing">Marketing</button><button type="button" aria-pressed="false" data-f="Product">Product</button><button type="button" aria-pressed="false" data-f="Operations">Operations</button>
@@ -649,6 +685,22 @@ if(location.hash)openNp(location.hash.slice(1));
   function start(){stop();phones.forEach(function(ph,k){timers.push(setTimeout(function(){step(ph);timers.push(setInterval(function(){step(ph)},3200))},1400+k*1600))})}
   function stop(){timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[]}
   new IntersectionObserver(function(e){e[0].isIntersecting?start():stop()},{threshold:.3}).observe(box);
+})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.sw-rot').forEach(function(rot){
+    var slides=[].slice.call(rot.querySelectorAll('.sw-slide')),dots=[].slice.call(rot.querySelectorAll('.sw-dots button')),i=0,t=null,paused=false;
+    function show(n){i=(n+slides.length)%slides.length;slides.forEach(function(s,k){var on=k===i;s.classList.toggle('on',on);s.inert=!on;s.setAttribute('aria-hidden',String(!on))});dots.forEach(function(d,k){d.setAttribute('aria-pressed',String(k===i))})}
+    function start(){stop();if(reduce||paused)return;t=setInterval(function(){show(i+1)},7000)}
+    function stop(){if(t){clearInterval(t);t=null}}
+    dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);start()})});
+    rot.addEventListener('mouseenter',function(){paused=true;stop()});rot.addEventListener('mouseleave',function(){paused=false;start()});
+    rot.addEventListener('focusin',function(){paused=true;stop()});rot.addEventListener('focusout',function(e){if(!rot.contains(e.relatedTarget)){paused=false;start()}});
+    document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
+    show(0);start();
+  });
 })();
 </script>
 </body>

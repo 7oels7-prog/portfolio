@@ -744,3 +744,30 @@ footer{background:#e6e6e6;color:#666;font-size:14px;padding:0 0 32px}
 .cr-dotline{background:#F7F6F3;border:1px solid #E4E2DB;border-radius:12px;padding:16px 18px;font-size:clamp(15px,2vw,20px)}
 .sw-tile img[src$=".svg"]{background:#F7F6F3}
 @media(max-width:700px){.cr-products{grid-template-columns:minmax(0,1fr)}.cr-products>div{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px}.cr-products img{margin:0;width:44px;height:44px}.cr-row{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-type{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cr-spec{grid-column:1/-1}}
+
+/* rotating new-release card: Spagbol and Crema DSP */
+.sw-rot{display:grid;position:relative}
+.sw-rot>.sw-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.sw-rot>.sw-slide.on{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
+.sw-dots{grid-area:2/1;display:flex;justify-content:center;gap:4px;margin-top:6px}
+.sw-dots button{width:32px;height:32px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.sw-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9c4c0;transition:width .3s,background .3s}
+.sw-dots button[aria-pressed="true"]::before{width:24px;border-radius:4px;background:var(--accent)}
+.sw-rot-m{display:none}
+@media (max-width:600px){.sw-rot-d{display:none}.sw-rot-m{display:grid}}
+.sw-rel.crema{background:linear-gradient(120deg,#fff 40%,#e7e3fb)}
+.sw-art.cr-art{background:#F7F6F3;border:1px solid #E4E2DB}
+.sw-art.cr-art img{width:44%;height:auto}
+.sw-art.cr-art span{font-family:Figtree,system-ui,sans-serif;font-weight:300;letter-spacing:0;color:#161618}
+.cr-plug{flex:0 0 320px;align-self:stretch;position:relative;min-height:320px;margin-right:12px}
+.cr-plug img{position:absolute;width:300px;height:auto;border-radius:10px;border:1px solid #d9d6ee;box-shadow:0 24px 40px -20px rgba(30,20,80,.45)}
+.cr-plug img:first-child{left:0;top:40px;transform:rotate(-4deg)}
+.cr-plug img:last-child{right:0;top:150px;transform:rotate(4deg)}
+@media(max-width:1100px){.cr-plug{display:none}}
+.nr.crema{background:linear-gradient(135deg,#fff 55%,#ece9fb)}
+.nr.crema .nr-art{background:#F7F6F3;border:1px solid #E4E2DB}
+.nr.crema .nr-art img{width:62%;height:auto}
+.nr.crema .nr-chips span{background:#e7e3fb}
+.nr.crema .nr-chips b{color:#3d3bc4}
+@media (prefers-reduced-motion:reduce){.sw-rot>.sw-slide,.sw-dots button::before{transition:none}}
+.sw-rel.crema mark{background:#e2ddfb}
