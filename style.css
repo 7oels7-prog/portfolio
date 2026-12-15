@@ -716,3 +716,31 @@ footer{background:#e6e6e6;color:#666;font-size:14px;padding:0 0 32px}
 @keyframes flipInL{from{transform:perspective(1100px) rotateY(90deg) scale(.92)}}
 @keyframes flipOutR{to{transform:perspective(1100px) rotateY(90deg) scale(.92)}}
 @keyframes flipInR{from{transform:perspective(1100px) rotateY(-90deg) scale(.92)}}
+
+/* Crema DSP case studies */
+@font-face{font-family:"Crema Dot";src:url(fonts/crema-dot.woff2) format("woff2");font-weight:400;font-display:swap}
+.cr-dot{font-family:"Crema Dot",ui-monospace,monospace;color:#B4500F}
+.cr-board{background:#F7F6F3;color:#161618;border:1px solid #E4E2DB;border-radius:20px;padding:clamp(20px,4vw,40px);display:grid;gap:26px;margin-bottom:10px;font-family:Archivo,system-ui,sans-serif}
+.cr-board b{font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:14px}
+.cr-board small{font-size:12px;color:#57575C}
+.cr-hero{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cr-hero img{width:min(380px,80%);height:auto}
+.cr-hero p{margin:0;font-size:clamp(18px,2.4vw,26px)}
+.cr-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cr-products>div{background:#fff;border:1px solid #E4E2DB;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:2px}
+.cr-products img{width:56px;height:56px;margin-bottom:8px}
+.cr-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cr-sw{display:flex;flex-direction:column;gap:4px}
+.cr-sw span{height:56px;border-radius:10px;border:1px solid #E4E2DB}
+.cr-type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:12px}
+.cr-type>div{background:#fff;border:1px solid #E4E2DB;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cr-fig{font-family:Figtree,system-ui,sans-serif;font-weight:400;font-size:52px;line-height:1}
+.cr-arc{font-family:Archivo,system-ui,sans-serif;font-weight:500;font-size:52px;line-height:1}
+.cr-spec .cr-big{font-size:clamp(30px,4vw,44px);line-height:1.1}
+.cr-spec .cr-dot:not(.cr-big){font-size:14px;line-height:1.5;overflow-wrap:anywhere;margin-top:4px}
+.cr-type b{margin-top:8px}
+.cr-marks{display:flex;gap:14px;align-items:center;margin:0 0 12px}
+.cr-marks img{width:88px;height:88px;border-radius:14px;background:#F7F6F3;border:1px solid #E4E2DB;padding:10px}
+.cr-dotline{background:#F7F6F3;border:1px solid #E4E2DB;border-radius:12px;padding:16px 18px;font-size:clamp(15px,2vw,20px)}
+.sw-tile img[src$=".svg"]{background:#F7F6F3}
+@media(max-width:700px){.cr-products{grid-template-columns:minmax(0,1fr)}.cr-products>div{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px}.cr-products img{margin:0;width:44px;height:44px}.cr-row{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-type{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cr-spec{grid-column:1/-1}}
