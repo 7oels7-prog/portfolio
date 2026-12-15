@@ -771,3 +771,11 @@ footer{background:#e6e6e6;color:#666;font-size:14px;padding:0 0 32px}
 .nr.crema .nr-chips b{color:#3d3bc4}
 @media (prefers-reduced-motion:reduce){.sw-rot>.sw-slide,.sw-dots button::before{transition:none}}
 .sw-rel.crema mark{background:#e2ddfb}
+
+/* hype sticker: a true circle, scrunched like a sticker on a sleeve */
+.hype .crk{display:none}
+@media(min-width:601px){
+  .hype{--hs:clamp(120px,16vw,164px);width:var(--hs);height:var(--hs);aspect-ratio:auto;box-sizing:border-box;filter:url(#stk-edge);box-shadow:0 1px 1px rgba(0,0,0,.2),0 8px 16px -8px rgba(0,0,0,.45)}
+  .hype-ring{box-sizing:border-box;width:100%;height:100%;min-height:0;aspect-ratio:auto}
+  .hype .crk{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;clip-path:circle(50%);pointer-events:none}
+}
