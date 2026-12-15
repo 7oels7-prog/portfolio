@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@300;400&family=Gochi+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612161016">
+<link rel="stylesheet" href="style.css?v=202612161030">
 
 <script>
 /* record-flip direction: to About turns one way, back to Work the other */
@@ -53,7 +53,26 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;
       <p class="hand-tag" aria-hidden="true">Unauthorised copying prohibited. Hiring encouraged.</p>
       <div class="credits">
         <p>Produced in Melbourne. Recorded at Moon Cruller and LENSELL. Mastered at Swinburne and Abbey Road.</p>
-        <div class="bc"><svg class="barcode" viewBox="0 0 92 40" aria-hidden="true"></svg><small>Unauthorised copying prohibited.<br>Hiring encouraged.</small></div>
+        <div class="bc"><button type="button" class="bc-scan" aria-label="Scan the barcode" aria-controls="rcpt" aria-expanded="false"><svg class="barcode" viewBox="0 0 154 40" preserveAspectRatio="none" aria-hidden="true"><g fill="#111"><rect x="10" y="0" width="2" height="40"/><rect x="13" y="0" width="1" height="40"/><rect x="16" y="0" width="1" height="40"/><rect x="21" y="0" width="2" height="40"/><rect x="26" y="0" width="1" height="40"/><rect x="28" y="0" width="1" height="40"/><rect x="32" y="0" width="2" height="40"/><rect x="37" y="0" width="1" height="40"/><rect x="41" y="0" width="1" height="40"/><rect x="43" y="0" width="2" height="40"/><rect x="48" y="0" width="1" height="40"/><rect x="50" y="0" width="3" height="40"/><rect x="54" y="0" width="1" height="40"/><rect x="58" y="0" width="2" height="40"/><rect x="61" y="0" width="1" height="40"/><rect x="65" y="0" width="2" height="40"/><rect x="68" y="0" width="2" height="40"/><rect x="72" y="0" width="2" height="40"/><rect x="76" y="0" width="1" height="40"/><rect x="78" y="0" width="2" height="40"/><rect x="81" y="0" width="3" height="40"/><rect x="87" y="0" width="1" height="40"/><rect x="91" y="0" width="3" height="40"/><rect x="95" y="0" width="2" height="40"/><rect x="98" y="0" width="1" height="40"/><rect x="102" y="0" width="2" height="40"/><rect x="105" y="0" width="1" height="40"/><rect x="109" y="0" width="1" height="40"/><rect x="113" y="0" width="2" height="40"/><rect x="116" y="0" width="3" height="40"/><rect x="120" y="0" width="1" height="40"/><rect x="122" y="0" width="3" height="40"/><rect x="128" y="0" width="2" height="40"/><rect x="131" y="0" width="2" height="40"/><rect x="136" y="0" width="3" height="40"/><rect x="140" y="0" width="1" height="40"/><rect x="142" y="0" width="2" height="40"/></g></svg><span class="bc-laser" aria-hidden="true"></span></button><small>Unauthorised copying prohibited.<br>Hiring encouraged.</small><div class="rcpt" id="rcpt" role="dialog" aria-label="Receipt" hidden>
+            <div class="rcpt-paper">
+              <button type="button" class="rcpt-x" aria-label="Close receipt">×</button>
+              <p class="rcpt-h">JOEL ROBINSON<br><span>Melbourne pressing · JR-2026</span></p>
+              <p class="rcpt-meta"><span id="rcpt-date"></span><span>Till 01</span></p>
+              <hr>
+              <ul>
+                <li><span>1 × Marketing</span><b>✓</b></li>
+                <li><span>1 × Operations</span><b>✓</b></li>
+                <li><span>1 × Client service</span><b>10+ yrs</b></li>
+                <li><span>1 × Systems that stick</span><b>✓</b></li>
+                <li><span>1 × Flat white</span><b>on the house</b></li>
+              </ul>
+              <hr>
+              <p class="rcpt-total"><span>TOTAL</span><b>One conversation</b></p>
+              <p class="rcpt-pay">Pay by: hello@joel-digital.com</p>
+              <a class="rcpt-cta" href="#contact">Let's talk →</a>
+              <p class="rcpt-foot">Thanks for scanning.<br>Unauthorised copying prohibited.<br>Hiring encouraged.</p>
+            </div>
+          </div></div>
       </div>
     </div>
   </div>
@@ -634,7 +653,6 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;
 
 <script>{
 for(const t of document.querySelectorAll("table.stack")){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}
-const bc=document.querySelector(".barcode");if(bc){let x=0,r="";const w=[2,1,3,1,1,2,1,3,2,1,1,2,3,1,2,1,1,3,1,2,2,1,3,1,1,2,1,2,3,1];for(let i=0;x<84;i++){const v=w[i%w.length];if(i%2==0)r+=`<rect x="${x}" y="0" width="${v}" height="32" fill="#111"/>`;x+=v}bc.innerHTML=r}
 const work=document.getElementById("work"),tracks=[...work.querySelectorAll("details")];let cur=-1;
 const T=d=>d.querySelector("h3").textContent,S=d=>d.closest(".sides>div").querySelector(".side-h b").textContent;
 function show(i,scroll){if(i<0||i>=tracks.length)return;cur=i;tracks.forEach((d,j)=>{d.classList.toggle("now",j===i);if(j!==i&&scroll)d.open=false});const d=tracks[i];d.open=true;
@@ -704,6 +722,22 @@ if(location.hash)openNp(location.hash.slice(1));
     document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
     show(0);start();
   });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.querySelector('.bc-scan'),r=document.getElementById('rcpt');if(!btn||!r)return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,ac=null;
+  function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=1760;g.gain.setValueAtTime(0.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.04,ac.currentTime+0.01);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+0.12);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+0.13)}catch(e){}}
+  function open(){var d=new Date();document.getElementById('rcpt-date').textContent=d.toLocaleDateString('en-AU',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});
+    btn.classList.add('scanned');beep();setTimeout(function(){btn.classList.remove('scanned')},500);
+    r.hidden=false;r.classList.remove('printing');void r.offsetWidth;if(!reduce)r.classList.add('printing');btn.setAttribute('aria-expanded','true');setTimeout(function(){r.querySelector('.rcpt-cta').focus({preventScroll:true})},reduce?0:900)}
+  function close(back){r.hidden=true;btn.setAttribute('aria-expanded','false');if(back)btn.focus()}
+  btn.addEventListener('click',function(){r.hidden?open():close(false)});
+  r.querySelector('.rcpt-x').addEventListener('click',function(){close(true)});
+  r.querySelector('.rcpt-cta').addEventListener('click',function(){close(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!r.hidden)close(true)});
+  document.addEventListener('click',function(e){if(!r.hidden&&!r.contains(e.target)&&!btn.contains(e.target))close(false)});
 })();
 </script>
 </body>
