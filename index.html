@@ -649,7 +649,7 @@ addEventListener('pagereveal',function(e){if(!e.viewTransition)return;
     <button type="button" class="npp-close" data-np="close">Close</button>
   </div>
 </div>
-<footer><div class="wrap">© 2026 Joel Robinson, Melbourne</div></footer>
+<footer><div class="wrap">© <span class="yr">2026</span> Joel Robinson, Melbourne</div></footer>
 
 <script>{
 for(const t of document.querySelectorAll("table.stack")){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}
@@ -740,5 +740,6 @@ if(location.hash)openNp(location.hash.slice(1));
   document.addEventListener('click',function(e){if(!r.hidden&&!r.contains(e.target)&&!btn.contains(e.target))close(false)});
 })();
 </script>
+<script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body>
 </html>
